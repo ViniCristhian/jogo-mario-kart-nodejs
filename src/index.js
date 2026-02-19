@@ -79,18 +79,28 @@ async function playRaceEngine(character01, character02) {
             await logRollResult(playero01.NOME, "poder", diceResult01, character01.PODER);
             await logRollResult(playero02.NOME, "poder", diceResult02, character02.PODER);
 
+            let hullOrPump = await rollDice();
+
             if (powerResult01 > powerResult02 && character02.PONTOS > 0) {
-                console.log(`${character01.NOME} ganhou o confronto! ${character02.NOME} perdou 1 ponto!\n-------------------------------------------------------------\n`);
-                --character02.PONTOS;
+                if (character02.PONTOS <= 1 && hullOrPump > 4) {
+                    console.log(`${character01.NOME} ganhou o confronto com ${hullOrPump > 4 ? "bomba" : "casco"}! Mas ${character02.NOME} tem ${character02.PONTOS} pontos, sendo assim permanecera com ${character02.PONTOS} ponto(s)!\n-------------------------------------------------------------`);
+                } else {
+                    console.log(`${character01.NOME} ganhou o confronto com ${hullOrPump > 4 ? "bomba" : "casco"}! ${character02.NOME} perdou ${hullOrPump > 4 ? 2 : 1} ponto(s)!\n-------------------------------------------------------------\n`);
+                    character02.PONTOS -= hullOrPump > 4 ? 2 : 1;
+                }
             } else if (powerResult01 > powerResult02 && character02.PONTOS === 0) {
-                console.log(`${character01.NOME} ganhou o confronto! Mas ${character02.NOME} tem ${character02.PONTOS} pontos, sendo assim permanecera com ${character02.PONTOS} pontos!\n-------------------------------------------------------------`);
+                console.log(`${character01.NOME} ganhou o confronto! Mas ${character02.NOME} tem ${character02.PONTOS} pontos, sendo assim permanecera com ${character02.PONTOS} ponto(s)!\n-------------------------------------------------------------`);
             }
 
             if (powerResult02 > powerResult01 && character01.PONTOS > 0) {
-                console.log(`${character02.NOME} ganhou o confronto! ${character01.NOME} perdou 1 ponto!\n-------------------------------------------------------------\n`);
-                --character01.PONTOS;
+                if (character01.PONTOS <= 1 && hullOrPump > 4) {
+                    console.log(`${character02.NOME} ganhou o confronto com ${hullOrPump > 4 ? "bomba" : "casco"}! Mas ${character01.NOME} tem ${character01.PONTOS} ponto(s), sendo assim permanecera com ${character01.PONTOS} ponto(s)!\n-------------------------------------------------------------`);
+                } else {
+                    console.log(`${character02.NOME} ganhou o confronto com ${hullOrPump > 4 ? "bomba" : "casco"}! ${character01.NOME} perdou ${hullOrPump > 4 ? 2 : 1} ponto(s)!\n-------------------------------------------------------------\n`);
+                    character01.PONTOS -= hullOrPump > 4 ? 2 : 1;
+                }
             } else if (powerResult02 > powerResult01 && character01.PONTOS === 0) {
-                console.log(`${character02.NOME} ganhou o confronto! Mas ${character01.NOME} tem ${character01.PONTOS} pontos, sendo assim permanecera com ${character01.PONTOS} pontos!\n-------------------------------------------------------------`);
+                console.log(`${character02.NOME} ganhou o confronto! Mas ${character01.NOME} tem ${character01.PONTOS} pontos, sendo assim permanecera com ${character01.PONTOS} ponto(s)!\n-------------------------------------------------------------`);
             }
 
             console.log(powerResult01 === powerResult02 ? "Confronto empatado! Nenhum ponto foi perdido\n-------------------------------------------------------------\n" : "");
